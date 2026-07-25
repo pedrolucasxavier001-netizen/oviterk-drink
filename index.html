@@ -18,8 +18,12 @@
         </div>
       </div>
         <nav class="nav">
-          <div class="search-wrap">
-            <input id="searchInput" type="search" placeholder="Buscar produto (ex: gin, licor, beefeater)" aria-label="Buscar produtos">
+          <div class="search-wrap modern-search">
+            <form id="searchForm" onsubmit="return false;" role="search">
+              <button type="button" class="search-icon" aria-hidden="true">🔍</button>
+              <input id="searchInput" type="search" placeholder="Buscar produtos, ex: gin, licor, beefeater" aria-label="Buscar produtos">
+              <button id="clearSearch" type="button" class="clear-icon" title="Limpar busca" aria-label="Limpar busca">✖</button>
+            </form>
           </div>
           <button id="cartButton" class="cart-btn">Carrinho (<span id="cartCount">0</span>)</button>
         </nav>

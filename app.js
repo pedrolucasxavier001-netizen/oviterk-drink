@@ -228,8 +228,27 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const search = document.getElementById('searchInput');
   if(search){
     search.addEventListener('input', (e)=>{
-      renderProducts(e.target.value);
+      const q = e.target.value;
+      renderProducts(q);
+      // toggle clear button visibility
+      const clearBtn = document.getElementById('clearSearch');
+      if(clearBtn) clearBtn.classList.toggle('hidden', !q.trim());
     });
+    const clearBtn = document.getElementById('clearSearch');
+    if(clearBtn){
+      clearBtn.addEventListener('click', ()=>{
+        search.value = '';
+        clearBtn.classList.add('hidden');
+        renderProducts('');
+        search.focus();
+      });
+      clearBtn.classList.add('hidden');
+    }
+    // support Enter to focus results (no form submit)
+    const searchForm = document.getElementById('searchForm');
+    if(searchForm){
+      searchForm.addEventListener('submit',(e)=>{ e.preventDefault(); renderProducts(search.value); });
+    }
   }
   document.getElementById('cartButton').addEventListener('click', openCart);
   document.getElementById('closeCart').addEventListener('click', closeCart);
